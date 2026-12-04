@@ -9,4 +9,4 @@ Painel pessoal para gerenciar minha trilha de estudos de 2027 em gestão de proj
 
 Página única em HTML, sem dependências. O progresso fica salvo no navegador (localStorage). A pasta `versoes/` guarda as versões anteriores do painel.
 
-Gabriel Inácio · 2026
+Gabriel Inácio dos Santos · 2026
