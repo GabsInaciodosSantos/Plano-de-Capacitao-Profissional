@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano de Capacitação Profissional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool: a personal project office, calm, dense, no repetition
+   IDEA a planning office wall: year route, ruled schedule, certificate wall, logbook
+   PICTURE the 2027 route of phases filling with progress over a month ruler, then the certificate wall
+   COLOUR stone ground, black ink, brick accent, white panels; one colour per front
+   TYPE Schibsted Grotesk 800 titles + Schibsted Grotesk text
+   LAYOUT 4 tabs: Painel, Plano (cronograma/quadro), Diário, Gestão; one item sheet opens from anywhere */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5750,#a8a097);--pan:light-dark(#fff,#211e1b);--soft:light-dark(#f4f2ee,#1c1a17);--line:light-dark(#d6d0c8,#3a3530);--acc:light-dark(#c8371e,#ef6a4f);--pm:light-dark(#c8371e,#ef6a4f);--dad:light-dark(#1d5fa8,#6ea6e8);--ia:light-dark(#6a3fa0,#b392e0);--prj:light-dark(#2f7d4f,#6cc38f);--gate:light-dark(#8a6400,#e0b44a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:22px max(4vw,16px) 56px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:20px;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--mut);margin:6px 0 0}
+.sub b{color:var(--ink)}
+.save{font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+a{color:var(--ink);text-underline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--pan);border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;color:var(--ink)}
+button:hover,.btn:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sm{min-height:32px;padding:2px 10px;font-size:14px}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--pan);min-height:40px;width:100%}
+textarea{resize:vertical}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:2px}
+nav{display:flex;gap:2px;margin:18px 0 20px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+nav a{padding:10px 16px;text-decoration:none;font-weight:500;border-radius:8px 8px 0 0}
+nav a.on{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;color:#fff;white-space:nowrap;vertical-align:1px}
+.t-PM{background:var(--pm)}.t-Dados{background:var(--dad)}.t-IA{background:var(--ia)}.t-Projeto{background:var(--prj)}.t-Portão{background:var(--gate)}
+:root[data-theme=dark] .tag{color:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#111}}
+/* painel */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 28px;margin-bottom:18px}
+.about p{margin:0;max-width:62ch}
+.tracks{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.tracks span{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap}
+.tracks i{width:10px;height:10px;border-radius:50%}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--pan);border:1px solid var(--line);border-radius:12px;margin-bottom:22px}
+.fg{padding:14px 16px;border-left:1px solid var(--line)}
+.fg:first-child{border-left:0}
+.fg strong{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fg small{color:var(--mut);font-size:13px}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.st{position:relative;padding:34px 10px 0 0;cursor:pointer}
+.st .trk{position:absolute;top:12px;left:0;right:0;height:10px;background:var(--line)}
+.st .fill{position:absolute;top:12px;left:0;height:10px;background:var(--acc);transition:width .6s}
+.st .dot{position:absolute;top:3px;left:-2px;width:28px;height:28px;border-radius:50%;background:var(--pan);border:5px solid var(--ink);z-index:1}
+.st.done .dot{background:var(--acc);border-color:var(--acc)}
+.st.cur .dot{border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.st b{display:block;font-size:15px;line-height:1.2;margin-top:6px}
+.st span{display:block;font-size:13px;color:var(--mut)}
+.ruler{position:relative;height:44px;margin:18px 0 24px}
+.ruler .seg{position:absolute;top:0;height:8px}
+.ruler .m{position:absolute;top:12px;font-size:12.5px;color:var(--mut);border-left:1px solid var(--mut);padding-left:4px;height:26px;line-height:26px}
+.ruler .now{position:absolute;top:-8px;height:24px;width:3px;background:var(--ink)}
+.ruler .now b{position:absolute;top:-17px;left:-12px;font-size:12px}
+.list{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it .nm{cursor:pointer;font-weight:500;line-height:1.3}
+.it .nm:hover{text-decoration:underline}
+.it small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.late{color:var(--acc);font-weight:700}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.att{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.att:empty{display:none}.att a{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:20px;border:1px solid var(--acc);color:var(--ink);text-decoration:none;font-size:14px;background:var(--pan)}.att a b{color:var(--acc)}
+.foot{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);display:grid;gap:6px}.foot details{margin:0}
+@media print{nav,#undo,#sv,button,.att,.foot details,#v-painel .pan:has(#now){display:none!important}body{background:#fff}.pan{border:0;padding:0}.view:not(.on){display:none!important}}.soon{color:var(--prj);font-weight:700}
+nav a em{font-style:normal;font-size:12px;margin-left:6px;padding:1px 7px;border-radius:20px;background:var(--acc);color:#fff;font-weight:700}
+.ms{position:relative;height:122px;margin:4px 0 8px;border-bottom:1px solid var(--line)}.ms>b{position:absolute;left:0;top:0;font-size:13px}
+.ms span{position:absolute;display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;transform:translateX(-8px);cursor:pointer}.ms span.r{flex-direction:row-reverse;transform:translateX(calc(-100% + 8px))}
+.ms svg{width:16px;height:16px;flex:none}.ms .ln{position:absolute;bottom:0;width:1px;background:var(--line)}
+.dec{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:start}.dec small{display:block;color:var(--mut)}
+.sb{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--c,var(--ink));background:transparent;justify-content:center}
+.sb.Fazendo{background:linear-gradient(90deg,var(--c,var(--ink)) 50%,transparent 50%)}
+.sb.Feito{background:var(--c,var(--ink))}
+.sb.espera{border-style:dotted;background:color-mix(in srgb,var(--c,var(--ink)) 25%,transparent)}
+.sb.Feito::after{content:"";width:9px;height:5px;border:solid var(--pan);border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:10px}
+.cert{position:relative;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:10px 12px 12px;background:var(--soft);cursor:pointer;text-align:left;display:block;min-height:0;width:100%}
+.cert small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.cert b{display:block;font-size:14.5px;line-height:1.25;margin:2px 0 6px;font-weight:500}
+.cert em{font-style:normal;font-size:12.5px;color:var(--mut)}
+.cert.ok{background:color-mix(in srgb,var(--c) 14%,var(--pan));border-color:var(--c)}
+.cert.ok em{color:var(--ink);font-weight:700}
+/* plano */
+.bar0{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.seg2{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg2 button{border:0;border-radius:0;min-height:36px}
+.seg2 button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:34px;font-size:14px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ph{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:end;padding:18px 0 8px;border-bottom:2px solid var(--ink)}
+.ph b{font-size:19px;font-weight:800}
+.ph .pf{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.ph .pf strong{color:var(--ink);font-size:16px}
+.gr{display:grid;grid-template-columns:30px minmax(0,1.25fr) minmax(0,1fr) 7.5em 4.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.gr .nm{cursor:pointer;font-weight:500;line-height:1.3}
+.gr .nm:hover{text-decoration:underline}
+.gr small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.bar{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),var(--line) calc(25% - 1px) 25%)}
+.bar i{position:absolute;top:3px;height:12px;border-radius:3px;border:2px solid var(--c);background:transparent}
+.bar i.Feito{background:var(--c)}
+.bar i.Fazendo{background:repeating-linear-gradient(45deg,var(--c) 0 4px,transparent 4px 8px)}
+.bar i.opc{border-style:dashed}
+.bar i.espera{border-style:dotted;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.bar .now{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.dt,.hr{font-size:13px;color:var(--mut);white-space:nowrap}
+.hr{text-align:right;font-variant-numeric:tabular-nums}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:color-mix(in srgb,var(--pan) 50%,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px;min-height:220px}
+.col h3{display:flex;justify-content:space-between;padding:2px 4px 6px}
+.col.warn{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{background:var(--pan);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:grab}
+.card p{margin:0 0 4px;font-weight:500;line-height:1.3;cursor:pointer}
+.card .ac{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+/* diário e gestão */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;align-items:end}
+.full{grid-column:1/-1}
+.wk{display:grid;grid-template-columns:5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}
+.wk .b{height:14px;background:var(--line);position:relative;border-radius:3px}
+.wk .b i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:3px}
+.wk .b i.ok{background:var(--prj)}
+.wk .b em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+.ct tr:last-child td{font-weight:700}.ct td{font-size:14px;vertical-align:middle}.ct td:first-child{color:var(--mut);width:2em}.ct .cn{cursor:pointer;font-weight:500}.ct .cn i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c)}.ct .ok{color:var(--prj);font-weight:600}.ct tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+@media(max-width:600px){.ct .hp{display:none}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+th{font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink)}
+td select{min-height:34px;padding:4px;font-size:14px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.mx{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px;font-size:12.5px;margin-top:12px}
+.mx div{padding:8px 4px;text-align:center;border-radius:4px}
+.cyc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:16px}
+.cyc div{border-top:5px solid var(--ink);padding:8px 10px 0 0;font-size:14px}
+.cyc div:first-child{border-color:var(--acc)}
+.cyc b{display:block;font-size:15px}
+.gate li{display:flex;gap:10px;align-items:center;padding:5px 0}
+.gate input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+.verdict{font-weight:700;padding:8px 12px;border-radius:8px;display:inline-block;margin-top:8px;font-size:14px}
+.rules{margin:0;padding-left:18px}
+.rules li{margin:4px 0;font-size:14.5px}
+details summary{cursor:pointer;font-weight:500;padding:4px 0}
+/* ficha */
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.box{background:var(--pan);border-radius:14px;width:min(640px,100%);max-height:92vh;overflow:auto;border:1px solid var(--line)}
+.box .hd{padding:18px 20px 14px;border-top:8px solid var(--c);border-radius:14px 14px 0 0}
+.box .bd{padding:0 20px 20px}
+.box h2{font-size:22px;margin:4px 0 6px;line-height:1.2}
+.facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.facts b{color:var(--ink)}
+.stt{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;margin:12px 0}
+.stt button{border:0;border-radius:0;min-height:38px}
+.stt button.on{background:var(--ink);color:var(--bg)}
+.box ul{padding-left:18px;margin:6px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:10}
+@media(max-width:900px){.kb{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.about{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fg:nth-child(4){border-left:0}.fg:nth-child(n+4){border-top:1px solid var(--line)}.gr{grid-template-columns:30px minmax(0,1fr) 7em 4em}.gr .bw{grid-column:2/-1;grid-row:2}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{border-left:0!important;border-top:1px solid var(--line)}.fg:nth-child(-n+2){border-top:0}.fg:nth-child(even){border-left:1px solid var(--line)!important}.route{grid-template-columns:minmax(0,1fr)}.st{padding:4px 0 14px 44px;min-height:60px}.st .trk,.st .fill{top:0;left:12px;width:6px!important;height:100%;right:auto}.st .fill{height:var(--p)}.st .dot{top:2px;left:1px}.ruler .m:nth-of-type(even){visibility:hidden}.gr{grid-template-columns:30px minmax(0,1fr) 4em}.gr .dt{grid-column:2;grid-row:3}.kb{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px}nav a{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.st .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Plano de Capacitação Profissional</h1>
+    <p class="sub"><b>Gabriel Inácio</b> · 2027 · Dados, IA e Gestão de Projetos</p>
+  </div>
+  <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
+</header>
+<nav id="nav"><a href="#painel">Painel</a><a href="#plano">Plano</a><a href="#diario">Diário</a><a href="#gestao">Gestão</a></nav>
+
+<section class="view" id="v-painel">
+  <div class="about">
+    <p><b>Objetivo:</b> terminar 2027 com gestão de projetos certificada (CAPM) e base sólida em computação, BI, ciência de dados e IA, só com certificações reconhecidas pelo mercado. Ritmo de ~8h por semana, com mais tempo nos fins de semana, sem comprometer o emprego nem o MBA.</p>
+    <div class="tracks" id="tracks"></div>
+  </div>
+  <div class="figs" id="figs"></div>
+  <div class="route" id="route"></div>
+  <div class="ruler" id="ruler" aria-label="Régua de 2027"></div>
+  <div class="att" id="att"></div>
+  <div class="pan" style="margin-bottom:16px"><div class="hrow"><h2>Cursos e certificações</h2><button class="sm" id="csv">Baixar planilha</button></div><div style="overflow-x:auto"><table class="ct"><thead><tr><th>#</th><th>Curso</th><th>Instituição</th><th class="num">Carga</th><th class="hp">Período</th><th>Custo</th><th>Certificado</th></tr></thead><tbody id="ctb"></tbody></table></div><p class="mut" id="ctn" style="margin:10px 0 0;font-size:13px"></p></div>
+  <div class="pan"><h2 id="nowT">Agora</h2><ul class="list" id="now"></ul></div>
+</section>
+
+<section class="view" id="v-plano">
+  <div class="bar0">
+    <div class="seg2" role="group" aria-label="Visualização"><button id="vg" class="on">Cronograma</button><button id="vk">Quadro</button></div>
+    <div class="chips" id="chips"></div>
+    <button class="pri" id="addItem" style="margin-left:auto">+ Item</button>
+  </div>
+  <div id="gantt"></div>
+  <div id="kanban" hidden><p class="mut" id="wip"></p><div class="kb" id="kb"></div></div>
+</section>
+
+<section class="view" id="v-diario">
+  <div class="g2">
+    <div class="pan">
+      <h2>Registrar sessão</h2>
+      <form class="form" id="logf">
+        <div><label for="ld">Data</label><input type="date" id="ld" required></div>
+        <div><label for="lm">Minutos</label><input type="number" id="lm" min="5" max="600" step="5" value="45" required></div>
+        <div class="full"><label for="li">Item</label><select id="li"></select></div>
+        <div class="full"><label for="ln">O que fiz / onde parei</label><input id="ln" maxlength="200"></div>
+        <div><button class="pri" type="submit">Registrar</button></div>
+      </form>
+    </div>
+    <div class="pan"><h2 id="wkT">Horas por semana</h2><div id="weeks"></div><p class="mut" id="streak"></p></div>
+  </div>
+  <div class="pan" style="margin-top:16px"><h2>Histórico</h2><div class="scroll"><table><thead><tr><th>Data</th><th class="num">Min</th><th>Item</th><th>Nota</th><th></th></tr></thead><tbody id="logs"></tbody></table></div></div>
+</section>
+
+<section class="view" id="v-gestao">
+  <div class="pan">
+    <h2>Sprint de 14 dias</h2>
+    <div class="cyc"><div><b>Planejar</b>Dia 1, 15 min: 1 item de PM e 1 de dados/IA.</div><div><b>Executar</b>3 noites curtas + fim de semana. Registre no Diário.</div><div><b>Revisar</b>Dia 14: o que ficou pronto?</div><div><b>Retrospectiva</b>Dia 14: bom, melhorar, ação.</div></div>
+    <div class="g2">
+      <div class="form">
+        <div><label for="sn">Sprint nº</label><input id="sn" type="number" min="1"></div>
+        <div><label for="sd">Começou em (D+)</label><input id="sd" type="number" min="0"></div>
+        <div class="full"><label for="so">Objetivo</label><input id="so" maxlength="160"></div>
+        <p class="mut full" id="sinfo" style="margin:0"></p>
+      </div>
+      <form class="form" id="rtf">
+        <div class="full"><label for="rb">Foi bem</label><input id="rb" maxlength="160"></div>
+        <div class="full"><label for="rm">Melhorar</label><input id="rm" maxlength="160"></div>
+        <div class="full"><label for="ra">Ação</label><input id="ra" maxlength="160"></div>
+        <div><button type="submit">Fechar sprint</button></div>
+      </form>
+    </div>
+    <details style="margin-top:10px"><summary>Retrospectivas anteriores</summary><ul class="list" id="rts"></ul></details>
+  </div>
+  <div class="g2" style="margin-top:16px">
+    <div class="pan">
+      <h2>Riscos</h2>
+      <div class="scroll"><table><thead><tr><th>Risco e resposta</th><th>Prob.</th><th>Impacto</th><th>Status</th></tr></thead><tbody id="rk"></tbody></table></div>
+      <form class="form" id="rkf" style="margin-top:12px"><div class="full"><label for="rn">Novo risco</label><input id="rn" maxlength="140" required></div><div class="full"><label for="rr">Resposta</label><input id="rr" maxlength="200"></div><div><button type="submit">Adicionar</button></div></form>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="pan">
+        <h2>Pagar as provas?</h2>
+        <p class="mut" style="margin:0 0 6px">CAPM US$ 300 (~R$ 1.700) e PL-300 (~R$ 950, preço final ao agendar).</p>
+        <ul class="list gate" id="gate"></ul>
+        <div id="verdict"></div>
+      </div>
+      <div class="pan"><h2>Matriz de riscos abertos</h2><div class="mx" id="mx"></div></div>
+    </div>
+  </div>
+  <div class="pan" style="margin-top:16px">
+    <h2>Decisões</h2>
+    <div id="decs"></div>
+    <form class="form" id="dcf" style="margin-top:12px"><div class="full"><label for="dct">Nova decisão</label><input id="dct" maxlength="140" required></div><div class="full"><label for="dcw">Por quê</label><input id="dcw" maxlength="200"></div><div><button type="submit">Registrar</button></div></form>
+  </div>
+  <div class="g2" style="margin-top:16px">
+    <div class="pan">
+      <h2>Regras</h2>
+      <ul class="rules">
+        <li>No máximo 1 item em andamento em PM e 1 em dados/IA.</li>
+        <li>Semana ruim: uma sessão já conta. Três semanas zeradas: replanejar sem culpa.</li>
+        <li>Pronto = certificado no LinkedIn e no currículo; projeto no GitHub com README.</li>
+        <li>Opcionais não entram nas contas. Retrospectiva maior no fim de cada fase.</li>
+      </ul>
+    </div>
+    <div class="pan">
+
+      <details><summary>Ajustes e backup</summary>
+        <div class="form" style="margin:8px 0">
+          <div><label for="d0">Início do plano</label><input type="date" id="d0"></div>
+          <div><label for="meta">Meta semanal (h)</label><input type="number" id="meta" min="1" max="30" step="0.5"></div>
+        </div>
+        <textarea id="bk" rows="4" aria-label="Backup em JSON"></textarea>
+        <div class="row"><button class="sm" id="bkc">Copiar</button><button class="sm" id="bki">Importar</button><button class="sm" id="bkr">Plano original</button></div>
+      </details>
+    </div>
+  </div>
+</section>
+<footer class="foot"><span>Painel pessoal de Gabriel Inácio · versão 8 · atualizado em 04/12/2026 · cursos, preços e prazos conferidos nas páginas oficiais em 04/12/2026</span>      <details><summary>Fontes</summary>
+        <ul class="rules mut">
+          <li><a href="https://www.rosemet.com/capm-certification-cost-breakdown/">CAPM</a>: US$ 225/300, 23h de educação, 3 anos</li>
+          <li><a href="https://learn.microsoft.com/certifications/resources/study-guides/pl-300">PL-300</a>: áreas da prova de abr/2026; US$ 165 nos EUA</li>
+          <li><a href="https://cs50.harvard.edu/x/2026/faqs/">CS50x</a>: certificado grátis, prazo 30/06/2027</li>
+          <li><a href="https://www.coursera.org/specializations/machine-learning-introduction">Andrew Ng</a>: 33h + 34h + 28h, auxílio financeiro</li>
+          <li><a href="https://www.databricks.com/certification">Databricks</a>: badges gratuitos</li>
+          <li><a href="https://huggingface.co/learn/agents-course">Hugging Face</a>: grátis, sem prazo</li>
+          <li><a href="https://jobrise.io/pt/blog/certificacoes-tech-que-valem-a-pena-2026-brasil/">Certificações valorizadas no Brasil em 2026</a></li>
+        </ul>
+      </details><a href="#" onclick="scrollTo(0,0);return false" class="mut">↑ topo</a></footer>
+</div>
+
+<div class="modal" id="md"><div class="box" role="dialog" aria-modal="true" aria-labelledby="mdt">
+  <div class="hd" id="mhd">
+    <div class="mut" id="mprov"></div>
+    <h2 id="mdt"></h2>
+    <div class="facts" id="mfacts"></div>
+  </div>
+  <div class="bd">
+    <div id="mview">
+      <div class="stt" id="mstt" role="group" aria-label="Status"></div>
+      <div id="mbody"></div>
+      <form class="row" id="mlog"><input id="mlm" type="number" min="5" max="600" step="5" value="45" style="width:7em" aria-label="Minutos"><span class="mut">min hoje</span><button class="sm" type="submit">Registrar sessão</button></form>
+    </div>
+    <form class="form" id="mf" hidden>
+      <div class="full"><label for="f-t">Nome</label><input id="f-t" required maxlength="120"></div>
+      <div><label for="f-ty">Frente</label><select id="f-ty"><option>PM</option><option>Dados</option><option>IA</option><option>Projeto</option><option>Portão</option></select></div>
+      <div><label for="f-k">Tipo</label><select id="f-k"><option value="curso">Curso</option><option value="modulo">Parte de curso</option><option value="prova">Prova</option><option value="projeto">Projeto</option><option value="gestao">Gestão</option></select></div>
+      <div><label for="f-f">Fase</label><select id="f-f"></select></div>
+      <div><label for="f-i">Início (D+)</label><input id="f-i" type="number" min="0" max="2000"></div>
+      <div><label for="f-d">Dias</label><input id="f-d" type="number" min="1" max="730"></div>
+      <div><label for="f-h">Horas</label><input id="f-h" type="number" min="0" max="500" step="0.5"></div>
+      <p class="mut full" id="f-dt" style="margin:0"></p>
+      <div><label for="f-c">Custo (R$)</label><input id="f-c" type="number" min="0" step="10"></div>
+      <div><label for="f-ce">Certificado</label><select id="f-ce"><option value="0">Não</option><option value="1">Sim</option></select></div>
+      <div><label for="f-o">Opcional</label><select id="f-o"><option value="0">Não</option><option value="1">Sim</option></select></div>
+      <div class="full"><label for="f-p">Instituição</label><input id="f-p" maxlength="80"></div>
+      <div class="full"><label for="f-l">Link (https)</label><input id="f-l" maxlength="300"></div>
+      <div class="full"><label for="f-e">Ementa (um tópico por linha)</label><textarea id="f-e" rows="5" maxlength="2000"></textarea></div>
+      <div class="full"><label for="f-n">Notas</label><textarea id="f-n" rows="3" maxlength="1500"></textarea></div>
+    </form>
+    <div class="row"><button class="pri" id="msave" hidden>Salvar</button><button id="medit">Editar</button><button id="mclose">Fechar</button><button id="mdel" style="margin-left:auto" hidden>Excluir</button><span id="mdelq" hidden class="mut">Excluir mesmo? <button class="sm" id="mdelyes">Sim</button></span></div>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const FASES=[
+ {id:"F0",nome:"Arranque",foco:"Começar leve e montar o sistema",ini:0,dias:14},
+ {id:"F1",nome:"Base PM + computação",foco:"40h de gestão de projetos na Enap (cobre as 23h do CAPM) e CS50x parte 1",ini:14,dias:76},
+ {id:"F2",nome:"CAPM + BI",foco:"Prova CAPM, preparação PL-300 e CS50x parte 2",ini:90,dias:91},
+ {id:"F3",nome:"PL-300 + ML",foco:"Prova PL-300 e machine learning com Andrew Ng, com o MBA começando",ini:181,dias:92},
+ {id:"F4",nome:"ML e IA",foco:"Fim do Andrew Ng e agentes de IA aplicados ao Crivo",ini:273,dias:92}];
+const TRILHAS=[["PM","Gestão de projetos","PMI, Enap e CAPM, aplicados em sprints e retrospectivas"],["Dados","Computação, BI e dados","CS50x (Harvard), PL-300 (Microsoft), Databricks"],["IA","Machine learning e IA","Andrew Ng (Stanford), Hugging Face, Databricks"],["Projeto","Projetos de portfólio","Cidade em Dados e Crivo, geridos como projetos reais"],["Portão","Portões de decisão","Quando pagar uma prova e quando adiar"]];
+const KG=s=>"https://www.kaggle.com/learn/"+s;
+const I=(f,ty,k,t,ini,dias,h,o)=>Object.assign({f,ty,k,t,ini,dias,h,c:0,cert:0,opc:0,p:"",l:"",em:"",n:"",s:"A fazer"},o||{});
+const BASE=[
+ I("F0","PM","curso","PMI Kickoff",0,3,1,{p:"PMI",l:"https://www.pmi.org/kickoff",em:"Curso gratuito de 45 minutos do PMI, a instituição que emite o CAPM e o PMP\nO que é um projeto e o que faz um gerente de projetos\nKit de modelos para começar um projeto",n:"Não dá certificado. Serve de porta de entrada para o vocabulário do PMI."}),
+ I("F0","Dados","curso","Databricks Fundamentals (badge oficial)",2,12,3,{p:"Databricks",cert:1,l:"https://www.databricks.com/certification",em:"Curso e avaliação gratuitos, no próprio ritmo\nPlataforma de dados da Databricks e arquitetura lakehouse\nBadge oficial verificável para o LinkedIn",n:"Badges da Databricks são gratuitos e sem fiscal; as certificações completas custam US$ 200. A Databricks está entre as certificações de dados mais citadas pelo mercado em 2026."}),
+ I("F0","PM","gestao","Montar o sistema: GitHub 'estudos' + este painel",4,5,1,{p:"GitHub",l:"https://docs.github.com/pt/issues/planning-and-tracking-with-projects",em:"Criar repositório público 'estudos' com README\nUma pasta por fase\nDefinir rotina: 3 noites + fim de semana"}),
+ I("F0","Projeto","projeto","Termo de abertura do Cidade em Dados (1 página)",7,7,2,{p:"Cidade em Dados",l:"https://cidadeemdados.com.br",em:"Objetivo e justificativa\nEscopo e fora do escopo\nPartes interessadas\n5 riscos principais\nMarcos de 2027"}),
+ I("F1","Dados","curso","CS50x (Harvard), parte 1: C, algoritmos e memória",14,76,50,{g:"cs50",p:"Harvard",l:"https://cs50.harvard.edu/x/",em:"Semana 0: Scratch\nSemana 1: C\nSemana 2: arrays\nSemana 3: algoritmos\nSemana 4: memória\nSemana 5: estruturas de dados",n:"O curso introdutório de computação mais conhecido do mundo. Fins de semana, ~4h. Versão em português: cs50.ly/pt."}),
+ I("F1","PM","curso","Enap (EV.G): Gerenciamento de Projetos na Prática",14,60,40,{p:"Escola Virtual de Governo (Enap)",cert:1,l:"https://www.escolavirtual.gov.br/curso/680",em:"Fundamentos de gerenciamento de projetos\nIniciação\nPlanejamento\nExecução\nMonitoramento e controle\nEncerramento\nMetodologias ágeis",n:"Gratuito, 40h, certificado da Enap (escola de governo federal, conhecida no setor público). Cobre as 23h exigidas pelo CAPM: guarde o PDF. Dados conferidos em site agregador; confirme na página ao se inscrever."}),
+ I("F1","Projeto","projeto","Cidade em Dados: EAP, cronograma, riscos e backlog",30,20,4,{p:"Cidade em Dados",em:"Estrutura analítica do projeto (EAP)\nCronograma em sprints de 14 dias\nRegistro de riscos\nBacklog priorizado (até 15 itens)",n:"Aplicar o que viu na Enap."}),
+ I("F1","Projeto","projeto","Sprints 1 e 2: SQL do Cidade em Dados com CTEs e window functions",50,35,6,{p:"Cidade em Dados",em:"Reescrever 3 consultas centrais com CTEs\nRankings e variações com window functions\nMedir tempo antes e depois\nREADME com o que mudou"}),
+ I("F1","Dados","curso","Kaggle: Advanced SQL (treino)",14,21,4,{p:"Kaggle",cert:1,opc:1,l:"https://www.kaggle.com/learn/advanced-sql",em:"JOINs e UNIONs\nFunções analíticas (window functions)\nDados aninhados e repetidos\nConsultas eficientes",n:"Bom para praticar, mas o certificado do Kaggle tem pouco peso no mercado."}),
+ I("F1","PM","gestao","Retrospectiva da fase 1",84,6,1,{em:"O que funcionou no ritmo\nHoras reais x planejadas\nAjustar o roteiro da fase 2"}),
+ I("F2","Portão","gestao","Portão das provas: contrato, custeio, 23h",90,7,1,{em:"Contrato renovado?\nFGV custeia CAPM e PL-300?\nCertificado de 23h+ guardado?",n:"Use o checklist em Processo. Sem contrato renovado, adie as provas pagas."}),
+ I("F2","Dados","modulo","CS50x (Harvard), parte 2: Python, SQL, web e projeto final",90,91,50,{g:"cs50",p:"Harvard",cert:1,l:"https://cs50.harvard.edu/x/",em:"Semana 6: Python\nSemana 7: SQL\nAula de inteligência artificial\nSemana 8: HTML, CSS e JavaScript\nSemana 9: Flask\nSemana 10 e projeto final\nCertificado gratuito do CS50",n:"Terminar até 30/06: é o prazo atual do curso para o certificado gratuito."}),
+ I("F2","Dados","curso","Microsoft Learn: preparação PL-300 (Power BI)",90,75,30,{g:"pl300",p:"Microsoft",l:"https://learn.microsoft.com/certifications/resources/study-guides/pl-300",em:"Preparar os dados: 25–30% da prova\nModelar os dados: 25–30%\nVisualizar e analisar: 25–30%\nGerenciar e proteger o Power BI: 15–20%\nSimulado oficial gratuito: aka.ms/PL300-PA\nNota mínima: 700",n:"Trilha e simulado são gratuitos. Como você já usa Power BI todo dia, 30h devem bastar (a Microsoft sugere até 60h para iniciantes)."}),
+ I("F2","PM","curso","Estudo para o CAPM",97,60,30,{p:"PMI",l:"https://www.pmi.org/certifications/certified-associate-capm",em:"Fundamentos e conceitos centrais: 36% da prova\nMetodologias preditivas: 17%\nFrameworks e metodologias ágeis: 20%\nAnálise de negócios: 27%\nSimulados gratuitos: meta 70%+ em dois seguidos"}),
+ I("F2","Projeto","projeto","Painel Power BI do Cidade em Dados (2 sprints)",120,50,10,{p:"Cidade em Dados",em:"Modelo em esquema estrela\n5 medidas DAX\n1 painel publicado\nRelatório de status por sprint"}),
+ I("F2","PM","prova","Prova CAPM (PMI)",160,15,3,{p:"PMI",cert:1,c:1700,l:"https://www.pmi.org/certifications/certified-associate-capm",em:"150 questões, 3 horas, on-line ou em centro de provas\nUS$ 300 sem filiação (US$ 225 com)\nVálida 3 anos, renova com 15 PDUs",n:"A certificação de entrada do PMI, reconhecida no mundo todo. Não se filie ao PMI só pela prova: a filiação custa mais do que o desconto."}),
+ I("F2","PM","gestao","Retrospectiva da fase 2",175,6,1,{em:"Resultado do CAPM e do CS50x\nHoras reais x planejadas\nAjustar a fase 3 ao horário do MBA"}),
+ I("F3","Dados","prova","Prova PL-300: Microsoft Power BI Data Analyst",183,14,2,{g:"pl300",p:"Microsoft",cert:1,c:950,l:"https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/",em:"Certificação oficial Microsoft de Power BI, das mais citadas para vagas de BI\nUS$ 165 nos EUA; o preço no Brasil aparece ao agendar\nRenovação anual gratuita on-line",n:"Valor em reais é estimativa. Peça à FGV para custear junto com o CAPM."}),
+ I("F3","IA","curso","Machine Learning Specialization (Andrew Ng), cursos 1 e 2",200,73,67,{g:"mls",p:"Stanford Online e DeepLearning.AI (Coursera)",l:"https://www.coursera.org/specializations/machine-learning-introduction",em:"Curso 1: Supervised Machine Learning: Regression and Classification (33h)\nCurso 2: Advanced Learning Algorithms (34h)\nRegressão linear e logística, redes neurais, árvores de decisão",n:"O curso de ML mais conhecido do mundo. Assistir é grátis; o certificado sai com auxílio financeiro da Coursera (peça curso a curso). Fins de semana."}),
+ I("F3","Projeto","projeto","Análise estatística: desigualdade entre municípios",209,55,10,{p:"Cidade em Dados",em:"Pergunta de pesquisa e hipótese\nEstatística descritiva e correlação\nVisualizações\nNotebook público + página no Cidade em Dados"}),
+ I("F3","IA","curso","Databricks Generative AI Fundamentals (badge oficial)",230,14,3,{p:"Databricks",cert:1,l:"https://www.databricks.com/training/catalog/generative-ai-fundamentals-accreditation-1811",em:"Conceitos fundamentais de IA generativa\nAvaliação de ~20 minutos, aprovação com 80%\nBadge oficial verificável"}),
+ I("F3","Dados","curso","Kaggle: Pandas (treino)",181,14,4,{p:"Kaggle",cert:1,opc:1,l:"https://www.kaggle.com/learn/pandas",em:"Ler e escrever dados\nSelecionar, agrupar e ordenar\nValores ausentes\nCombinar tabelas",n:"Para praticar pandas antes do projeto. Certificado de pouco peso."}),
+ I("F3","PM","gestao","Retrospectiva da fase 3",266,6,1,{em:"Equilíbrio trilha x MBA\nHoras reais x planejadas\nAjustar a fase 4"}),
+ I("F4","IA","modulo","Machine Learning Specialization (Andrew Ng), curso 3",273,60,28,{g:"mls",p:"Stanford Online e DeepLearning.AI (Coursera)",cert:1,l:"https://www.coursera.org/specializations/machine-learning-introduction",em:"Curso 3: Unsupervised Learning, Recommenders, Reinforcement Learning (28h)\nClustering e detecção de anomalias\nSistemas de recomendação\nAprendizado por reforço\nCertificado da especialização"}),
+ I("F4","IA","curso","Hugging Face Agents Course: unidade 1",280,21,8,{g:"hf",p:"Hugging Face",cert:1,l:"https://huggingface.co/learn/agents-course",em:"Ferramentas, pensamentos, ações e observações\nLLMs, mensagens, tokens especiais e chat templates\nCaso simples com funções Python como ferramentas\nCertificado de fundamentos ao fim da unidade",n:"Hugging Face é a principal plataforma de modelos de IA abertos. Gratuito e sem prazo."}),
+ I("F4","IA","modulo","Hugging Face Agents Course: unidades 2 a 4",301,50,20,{g:"hf",p:"Hugging Face",cert:1,l:"https://huggingface.co/learn/agents-course",em:"Frameworks: smolagents, LlamaIndex e LangGraph\nCasos de uso, incluindo RAG com agentes\nProjeto final avaliado em benchmark\nCertificado de conclusão"}),
+ I("F4","IA","curso","Databricks AI Agent Fundamentals (badge oficial)",320,14,2,{p:"Databricks",cert:1,l:"https://www.databricks.com/certification",em:"Curso curto e gratuito sobre agentes de IA\nBadge oficial verificável"}),
+ I("F4","Projeto","projeto","Protótipo: assistente de documentos públicos (Crivo)",310,45,12,{p:"Crivo",em:"Escopo de 1 página e backlog\nBusca em fontes públicas (RAG)\nResumo com citação da fonte\nDemo + README + retrospectiva"}),
+ I("F4","PM","gestao","Retro anual e próximos passos",358,7,2,{em:"Certificados e projetos do ano\nAvaliar PMP (exige anos liderando projetos), PSM I (Scrum) e certificação Databricks completa\nAtualizar LinkedIn e currículo"})
+].map((x,i)=>(x.id="i"+(i+1),x));
+const DECS=[
+{d:"2026-12-04",t:"Só cursos reconhecidos pelo mercado",w:"Reconhecimento vale mais que ser grátis; Kaggle virou treino opcional."},
+{d:"2026-12-04",t:"Tudo dentro de 2027",w:"CS50x e Andrew Ng entraram no ano; nada fica para 2028."},
+{d:"2026-12-04",t:"Enap no lugar do Google PM",w:"Gratuito e cobre as 23h de educação exigidas pelo CAPM."},
+{d:"2026-12-04",t:"PL-300 com prova",w:"É a prova que dá o reconhecimento; só a trilha não basta."},
+{d:"2026-12-04",t:"Não filiar ao PMI só pela prova",w:"Pagar como não membro; pedir à FGV para custear."},
+{d:"2026-12-04",t:"Provas só com contrato renovado",w:"Ver o portão Pagar as provas?"},
+{d:"2026-12-04",t:"PMP e CPMAI ficam para avaliar na retrospectiva de dezembro",w:"PMP exige experiência comprovada em projetos."}];
+const RISCOS=[
+ {t:"Contrato não renovado em dezembro",p:2,i:3,r:"Trilha pausa no que é pago; foco em currículo e busca. Cursos grátis seguem.",s:"Aberto"},
+ {t:"Energia baixa à noite / saúde",p:2,i:2,r:"Sessões de 45 min, fim de semana de manhã, regra da semana ruim.",s:"Aberto"},
+ {t:"MBA (2º semestre) consome o tempo da trilha",p:3,i:2,r:"Fases 3 e 4 com menos horas. Usar trabalhos do MBA como portfólio.",s:"Aberto"},
+ {t:"Sem dinheiro para as provas (CAPM e PL-300, ~R$ 2.650)",p:2,i:2,r:"Pedir custeio à FGV; portão de decisão antes de pagar; se faltar, priorizar o CAPM.",s:"Aberto"},
+ {t:"Curso ou certificado muda de regra ou preço",p:2,i:1,r:"Conferir o link antes de começar cada item.",s:"Aberto"}];
+
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const ST=["A fazer","Fazendo","Em espera","Feito"];
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
+const fresh=()=>({v:3,d0:"2027-01-01",meta:8,itens:JSON.parse(JSON.stringify(BASE)),log:[],riscos:RISCOS.map((r,i)=>Object.assign({id:"r"+(i+1)},r)),retros:[],sprint:{n:1,d:0,o:"PMI Kickoff + Databricks Fundamentals"},gate:{},decs:DECS.map((x,i)=>Object.assign({id:"d"+(i+1)},x))});
+const norm=o=>{const S2=Object.assign(fresh(),o);S2.itens.forEach(x=>{if(["Bloqueado","Aguardando","Aguardando terceiros"].includes(x.s))x.s="Em espera";if(!ST.includes(x.s))x.s="A fazer"});return S2};
+let S=fresh(),hist=[],ref=null,saveT=null,saving=false,again=false,editId=null,view="g",fil="all";
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2200)};
+const D0=()=>pd(S.d0||"2027-01-01");
+const dAt=n=>{const d=D0();d.setDate(d.getDate()+n);return d};
+const dt=n=>{const d=dAt(n);return d.getDate()+" "+MES[d.getMonth()]};
+const dtY=n=>dAt(n).toLocaleDateString("pt-BR");
+const range=(a,len)=>dt(a)+" – "+dt(a+len-1);
+const dayNow=()=>Math.round((pd(today())-D0())/864e5);
+const CV={PM:"pm",Dados:"dad",IA:"ia",Projeto:"prj","Portão":"gate"};
+const cv=x=>`var(--${CV[x.ty]||"pm"})`;
+const hrsLog=id=>S.log.filter(l=>l.item===id).reduce((a,l)=>a+l.m,0)/60;
+const core=()=>S.itens.filter(x=>!x.opc);
+const isC=x=>x.k==="curso"||x.k==="modulo",nC=a=>new Set(a.filter(isC).map(x=>x.g||x.id)).size;
+const sumH=a=>a.reduce((s,x)=>s+(+x.h||0),0);
+const prog=l=>{l=l.filter(x=>!x.opc);const t=sumH(l);return t?sumH(l.filter(x=>x.s==="Feito"))/t:0};
+const soon=x=>x.s!=="Feito"&&x.s!=="Em espera"&&!x.opc&&x.ini<=dayNow()+7&&x.ini+x.dias>=dayNow();
+const late=x=>x.s!=="Feito"&&!x.opc&&dayNow()>=x.ini+x.dias;
+const curPhase=()=>{const n=dayNow(),f=FASES.find(f=>n>=f.ini&&n<f.ini+f.dias);return f?f.id:n<0?"F0":"F4"};
+const fmtH=h=>(Math.round(h*10)/10).toLocaleString("pt-BR");
+const linkOk=l=>/^https:\/\//.test(l||"");
+const sb=x=>`<button class="sb ${esc(x.s)}" style="--c:${cv(x)}" data-cy="${x.id}" aria-label="Status: ${esc(x.s)}. Clique para avançar" title="${esc(x.s)}"></button>`;
+
+function change(fn){hist.push(JSON.stringify(S));if(hist.length>30)hist.shift();fn();render();queue()}
+function queue(){$("sv").textContent="Salvando…";clearTimeout(saveT);saveT=setTimeout(save,900)}
+async function save(){saveT=null;if(saving){again=true;return}saving=true;const json=JSON.stringify(S);try{if(ref){await ref.set({json,at:Date.now()});$("sv").textContent="Salvo na nuvem"}else{localStorage.setItem("pcp3",json);$("sv").textContent="Salvo neste navegador"}}catch(e){try{localStorage.setItem("pcp3",json)}catch(_){}$("sv").textContent="Sem nuvem; cópia local guardada"}saving=false;if(again){again=false;save()}}
+$("undo").onclick=()=>{if(!hist.length)return;S=JSON.parse(hist.pop());render();queue();toast("Desfeito")};
+function setS(id,s){const x=S.itens.find(y=>y.id===id);if(!x||x.s===s)return;change(()=>{x.s=s;if(s==="Feito")x.fe=today()});if(s==="Feito")toast("Concluído: "+x.t)}
+
+const NM={cs50:"CS50x: Introduction to Computer Science",pl300:"PL-300: Microsoft Power BI Data Analyst",mls:"Machine Learning Specialization (Andrew Ng)",hf:"AI Agents Course",capm:"CAPM: Certified Associate in Project Management"};
+const SN={cs50:"CS50x",pl300:"PL-300",mls:"ML Andrew Ng",hf:"HF Agents",capm:"CAPM"};
+const gk=x=>x.g||(/CAPM/.test(x.t)?"capm":x.id);
+const cname=(k,x)=>NM[k]||x.t.replace(/ \(badge oficial\)/,"").replace(/^Enap \(EV\.G\): /,"").replace(/^Prova /,"");
+const sname=(k,x)=>SN[k]||(/^Enap/.test(x.t)?"Enap PM":cname(k,x).replace("Generative AI","GenAI").replace(/ Fundamentals$/,""));
+function painel(){const c=core(),n=dayNow(),cert=c.filter(x=>x.cert),cf=cert.filter(x=>x.s==="Feito").length,hl=S.log.reduce((a,l)=>a+l.m,0)/60,cost=c.reduce((a,x)=>a+(+x.c||0),0),lt=c.filter(late).length;
+ $("tracks").innerHTML=TRILHAS.filter(t=>t[0]!=="Portão").map(([k,nm])=>`<span><i style="background:var(--${CV[k]})"></i>${esc(nm)} · ${fmtH(sumH(c.filter(x=>x.ty===k)))} h</span>`).join("")+`<span>${nC(c)} cursos · ${fmtH(sumH(c))} h no ano</span>`;
+ const dd=n<0?[(-n)+" dias","para começar"]:n>364?["Fim","o ano do plano terminou"]:["Dia "+(n+1),lt?lt+" item(ns) atrasado(s)":"de 365, em dia"];
+ $("figs").innerHTML=[[Math.round(prog(c)*100)+"%","concluído"],[cf+"/"+cert.length,"certificados"],[fmtH(hl)+" h","estudadas de "+fmtH(sumH(c))],dd,["R$ "+cost.toLocaleString("pt-BR"),"em provas"]].map(f=>`<div class="fg"><strong>${f[0]}</strong><small>${f[1]}</small></div>`).join("");
+ const cp=curPhase();$("route").innerHTML=FASES.map(f=>{const it=S.itens.filter(x=>x.f===f.id),p=prog(it);return `<div class="st ${p>=1?"done":""} ${f.id===cp?"cur":""}" data-f="${f.id}" style="--p:${Math.round(p*100)}%" role="button" tabindex="0"><div class="trk"></div><div class="fill" style="width:${Math.round(p*100)}%"></div><div class="dot"></div><b>${esc(f.nome)}</b><span>${range(f.ini,f.dias)} · ${Math.round(p*100)}%</span></div>`}).join("");
+ const T=365;let r=FASES.map((f,i)=>`<div class="seg" style="left:${f.ini/T*100}%;width:${f.dias/T*100}%;background:${i%2?"var(--ink)":"var(--acc)"}"></div>`).join("");
+ for(let m=0;m<12;m++){const d=new Date(D0().getFullYear(),D0().getMonth()+m+(D0().getDate()>1?1:0),1),off=Math.round((d-D0())/864e5);if(off>=0&&off<T)r+=`<div class="m" style="left:${off/T*100}%">${MES[d.getMonth()]}</div>`}
+ if(n>=0&&n<T)r+=`<div class="now" style="left:${n/T*100}%"><b>hoje</b></div>`;$("ruler").innerHTML=r;
+ const win=x=>n>=x.ini&&n<x.ini+x.dias,a=c.filter(x=>x.s!=="Feito").sort((p,q)=>(q.s==="Fazendo")-(p.s==="Fazendo")||late(q)-late(p)||win(q)-win(p)||p.ini-q.ini).slice(0,6);
+ const esp=c.filter(x=>x.s==="Em espera").length,hr=S.riscos.filter(r=>r.s==="Aberto"&&r.p*r.i>=6).length,gok=["c","h","s"].every(k=>S.gate[k]),capm=S.itens.find(x=>/CAPM/.test(x.t)&&x.k==="prova"),gd=capm?capm.ini-n:999;
+ $("att").innerHTML=[lt&&`<a href="#plano"><b>${lt}</b> atrasado(s)</a>`,esp&&`<a href="#plano"><b>${esp}</b> em espera</a>`,hr&&`<a href="#gestao"><b>${hr}</b> risco(s) alto(s)</a>`,!gok&&gd<=60&&`<a href="#gestao">Prova do CAPM em <b>${Math.max(0,gd)} dias</b>, portão pendente</a>`].filter(Boolean).join("");
+ $("nowT").textContent=n<0?`Para começar em ${dtY(0)}`:"Agora";
+ $("now").innerHTML=a.map(x=>`<li class="it">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}<small>${esc(x.p||x.ty)} · ${range(x.ini,x.dias)}${late(x)?' · <span class="late">atrasado</span>':""}</small></span>${linkOk(x.l)?`<a class="btn sm" href="${esc(x.l)}" target="_blank" rel="noopener">Acessar</a>`:"<span></span>"}</li>`).join("")||'<li class="it"><span></span><span>Tudo feito. Hora da retrospectiva anual.</span></li>';
+ const G=new Map();
+ c.filter(x=>["curso","modulo","prova"].includes(x.k)&&x.ty!=="Projeto"&&x.ty!=="Portão").sort((a,b)=>a.ini-b.ini).forEach(x=>{const k=gk(x);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
+ let th=0,tc=0;const rows=[...G].map(([k,L],i)=>{const x=L[0],nm=cname(k,x),h=sumH(L),cs=L.reduce((a,y)=>a+(+y.c||0),0),a=Math.min(...L.map(y=>y.ini)),z=Math.max(...L.map(y=>y.ini+y.dias)),done=L.every(y=>y.s==="Feito"),ce=L.some(y=>y.cert)?(L.some(y=>y.k==="prova")?"Certificação":/badge/.test(L.map(y=>y.t).join())?"Badge oficial":"Certificado"):"—";th+=h;tc+=cs;
+  return `<tr><td>${i+1}</td><td><span class="cn" data-op="${x.id}" role="button" tabindex="0" style="--c:${cv(x)}"><i></i>${esc(nm)}</span></td><td>${esc(x.p||"")}</td><td class="num">${fmtH(h)} h</td><td class="hp">${range(a,z-a)}</td><td>${cs?"R$ "+cs.toLocaleString("pt-BR"):"Grátis"}</td><td>${done?'<span class="ok">✓ '+ce+"</span>":ce}</td></tr>`});
+ $("ctb").innerHTML=rows.join("")+`<tr><td></td><td><b>Total: ${rows.length} cursos</b></td><td></td><td class="num"><b>${fmtH(th)} h</b></td><td class="hp"></td><td><b>R$ ${tc.toLocaleString("pt-BR")}</b></td><td></td></tr>`;
+ $("ctn").textContent=`Custo = provas (estimado). Fora da tabela: ${fmtH(sumH(c.filter(x=>x.ty==="Projeto")))} h de projetos práticos. Cor = frente: vermelho PM, azul dados, roxo IA.`;}
+
+function chips(){$("chips").innerHTML=[["all","Ano todo"],...FASES.map(f=>[f.id,f.nome])].map(([k,v])=>`<button class="${fil===k?"on":""}" data-fl="${k}">${esc(v)}</button>`).join("")}
+function plano(){chips();$("vg").classList.toggle("on",view==="g");$("vk").classList.toggle("on",view==="k");$("gantt").hidden=view!=="g";$("kanban").hidden=view!=="k";
+ const its=fil==="all"?S.itens:S.itens.filter(x=>x.f===fil),n=dayNow();
+ if(view==="g"){let out="";if(fil==="all"){const M=new Map();S.itens.filter(x=>x.cert&&!x.opc).forEach(x=>{const k=gk(x),e=x.ini+x.dias,o=M.get(k);if(!o||e>o.e)M.set(k,{x,e,k,dn:(o?o.dn:true)&&x.s==="Feito"});else o.dn=o.dn&&x.s==="Feito"});
+  const ML=[...M.values()].sort((a,b)=>a.e-b.e);out+=`<div class="ms"><b>Certificados</b>${ML.map((o,i)=>{const l=o.e/365*100,top=22+(i%4)*20;return `<i class="ln" style="left:${l}%;top:${top+8}px"></i><span class="${l>80?"r":""}" style="left:${l}%;top:${top}px" data-op="${o.x.id}" title="${esc(cname(o.k,o.x))} · ${dt(o.e-1)}"><svg viewBox="0 0 24 24"><path d="M12 1.8l2.6 7.1 7.5.3-5.9 4.7 2.1 7.3L12 17 5.7 21.2l2.1-7.3-5.9-4.7 7.5-.3z" fill="${o.dn?"var(--acc)":"none"}" stroke="${o.dn?"var(--acc)":"var(--ink)"}" stroke-width="1.5"/></svg>${esc(sname(o.k,o.x))}</span>`}).join("")}${MES.map((m,i)=>`<em style="position:absolute;bottom:2px;left:${i/12*100}%;font-style:normal;font-size:11px;color:var(--mut)">${m}</em>`).join("")}</div>`}for(const f of FASES){const L=its.filter(x=>x.f===f.id).sort((a,b)=>a.ini-b.ini);if(!L.length)continue;const cr=L.filter(x=>!x.opc),lo=f.ini,sp=f.dias;
+  out+=`<div class="ph"><b>${esc(f.nome)}</b><div class="pf"><span><strong>${nC(cr)}</strong> cursos</span><span><strong>${fmtH(sumH(cr))} h</strong></span><span>${range(f.ini,f.dias)}</span><span>${Math.round(prog(L)*100)}% feito</span></div></div>`;
+  out+=L.map(x=>{const left=(x.ini-lo)/sp*100,w=Math.max(2,Math.min(100-left,x.dias/sp*100)),now=n>=lo&&n<lo+sp?`<span class="now" style="left:${(n-lo)/sp*100}%"></span>`:"";return `<div class="gr">${sb(x)}<span class="nm" data-op="${x.id}" role="button" tabindex="0">${esc(x.t)}<small><span class="tag t-${esc(x.ty)}">${esc(x.ty)}</span> ${esc(x.p||"")}${x.opc?" · opcional":""}${late(x)?' · <span class="late">atrasado</span>':""}</small></span><div class="bw"><div class="bar" style="--c:${cv(x)}"><i class="${esc(x.s)} ${x.opc?"opc":""}" style="left:${left}%;width:${w}%"></i>${now}</div></div><span class="dt">${range(x.ini,x.dias)}</span><span class="hr">${hrsLog(x.id)?fmtH(hrsLog(x.id))+"/":""}${x.h} h</span></div>`}).join("")}
+  $("gantt").innerHTML=out||'<p class="mut">Nada nesta fase.</p>'}
+ else{const doing=S.itens.filter(x=>x.s==="Fazendo"),pm=doing.filter(x=>x.ty==="PM"||x.ty==="Portão").length,dd=doing.filter(x=>x.ty==="Dados"||x.ty==="IA").length,over=pm>1||dd>1;
+  $("wip").textContent=over?`Atenção: ${pm} de PM e ${dd} de dados/IA em andamento. Limite: 1 por frente.`:"Arraste os cartões ou use as setas. Limite: 1 em andamento por frente (PM e dados/IA).";
+  $("kb").innerHTML=ST.map((c,ci)=>{const L=its.filter(x=>x.s===c).sort((a,b)=>a.ini-b.ini);return `<div class="col ${c==="Fazendo"&&over?"warn":""}" data-col="${c}"><h3><span>${c}</span><span class="mut">${L.length}</span></h3>${c==="Em espera"?'<p class="mut" style="font-size:12px;margin:0 4px 6px">Depende de terceiros (ex.: FGV aprovar o pagamento da prova)</p>':""}${L.map(x=>`<div class="card" draggable="true" data-id="${x.id}" style="--c:${cv(x)}"><p data-op="${x.id}">${esc(x.t)}</p><div class="ac"><span>${range(x.ini,x.dias)} · ${x.h} h${late(x)?' · <span class="late">atrasado</span>':soon(x)?' · <span class="soon">esta semana</span>':""}</span><span><button class="sm" data-mv="${x.id}" data-d="-1" ${ci===0?"disabled":""} aria-label="Voltar">◀</button> <button class="sm" data-mv="${x.id}" data-d="1" ${ci===ST.length-1?"disabled":""} aria-label="Avançar">▶</button></span></div></div>`).join("")||'<p class="mut" style="padding:4px">Vazio</p>'}</div>`}).join("");
+  document.querySelectorAll(".card").forEach(c=>c.ondragstart=e=>e.dataTransfer.setData("text/plain",c.dataset.id));
+  document.querySelectorAll(".col").forEach(c=>{c.ondragover=e=>e.preventDefault();c.ondrop=e=>{e.preventDefault();setS(e.dataTransfer.getData("text/plain"),c.dataset.col)}})}}
+$("vg").onclick=()=>{view="g";plano()};$("vk").onclick=()=>{view="k";plano()};
+
+function wkKey(s){const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
+function diario(){const sel=$("li"),cur=sel.value,o=S.itens.filter(x=>x.s!=="Feito").sort((a,b)=>(b.s==="Fazendo")-(a.s==="Fazendo")||a.ini-b.ini);
+ sel.innerHTML='<option value="">Geral</option>'+o.map(x=>`<option value="${x.id}">${x.s==="Fazendo"?"▶ ":""}${esc(x.t)}</option>`).join("");if(cur)sel.value=cur;if(!$("ld").value)$("ld").value=today();
+ const W=[],t0=wkKey(today());for(let i=9;i>=0;i--){const d=new Date(t0);d.setDate(d.getDate()-7*i);W.push(d)}
+ const h=W.map(w=>S.log.filter(l=>+wkKey(l.d)===+w).reduce((a,l)=>a+l.m,0)/60),mx=Math.max(S.meta*1.4,...h);
+ $("wkT").textContent=`Horas por semana · meta ${fmtH(S.meta)} h`;
+ $("weeks").innerHTML=W.map((w,i)=>`<div class="wk"><span>${w.getDate()} ${MES[w.getMonth()]}</span><div class="b"><i class="${h[i]>=S.meta?"ok":""}" style="width:${h[i]/mx*100}%"></i><em style="left:${S.meta/mx*100}%"></em></div><span class="num">${fmtH(h[i])} h</span></div>`).join("");
+ let st=0;for(let i=h.length-1;i>=0;i--){if(h[i]>0)st++;else if(i===h.length-1)continue;else break}
+ $("streak").textContent=st?`${st} semana(s) seguida(s) com estudo.`:(S.log.length&&h.slice(-3).every(v=>!v)?"Três semanas zeradas: replanejar na retrospectiva.":"");
+ const L=[...S.log].sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at).slice(0,60);
+ $("logs").innerHTML=L.map(l=>{const x=S.itens.find(y=>y.id===l.item);return `<tr><td>${pd(l.d).toLocaleDateString("pt-BR")}</td><td class="num">${l.m}</td><td>${esc(x?x.t:"Geral")}</td><td>${esc(l.n)}</td><td><button class="sm" data-dl="${l.id}" aria-label="Apagar">✕</button></td></tr>`}).join("")||'<tr><td colspan="5" class="mut">Nenhuma sessão ainda.</td></tr>'}
+function addLog(item,m,n){change(()=>{S.log.push({id:"l"+Date.now(),d:$("ld").value||today(),m,item,n,at:Date.now()});const x=S.itens.find(y=>y.id===item);if(x&&x.s==="A fazer")x.s="Fazendo"});toast("Sessão registrada")}
+$("logf").onsubmit=e=>{e.preventDefault();const m=Math.round(+$("lm").value);if(m){addLog($("li").value,m,$("ln").value.trim());$("ln").value=""}};
+
+const NV=["","Baixa","Média","Alta"],IV=["","Baixo","Médio","Alto"];
+const GATE=[["c","Contrato renovado"],["h","Certificado de 23h+ guardado"],["s","70%+ em dois simulados seguidos"],["f","Pedi à FGV para custear"],["r","Sobra reserva de 1 mês depois de pagar"]];
+function gestao(){$("sn").value=S.sprint.n;$("sd").value=S.sprint.d;$("so").value=S.sprint.o;const n=dayNow();$("sinfo").textContent=n<0?`A sprint 1 começa em ${dtY(S.sprint.d)}.`:`Dia ${Math.max(1,n-S.sprint.d+1)} de 14 da sprint ${S.sprint.n}.`+(n-S.sprint.d>=13?" Hora de fechar.":"");
+ $("rts").innerHTML=[...S.retros].reverse().map(r=>`<li class="it" style="grid-template-columns:1fr"><span><b>Sprint ${r.n}</b> · ${pd(r.d).toLocaleDateString("pt-BR")}<small>Bem: ${esc(r.b)} · Melhorar: ${esc(r.m)} · Ação: ${esc(r.a)}</small></span></li>`).join("")||'<li class="mut">Nenhuma ainda.</li>';
+ $("rk").innerHTML=S.riscos.map(r=>`<tr><td>${esc(r.t)}<div class="mut">${esc(r.r)}</div></td><td><select data-rp="${r.id}" aria-label="Probabilidade">${[1,2,3].map(v=>`<option value="${v}" ${r.p==v?"selected":""}>${NV[v]}</option>`).join("")}</select></td><td><select data-ri="${r.id}" aria-label="Impacto">${[1,2,3].map(v=>`<option value="${v}" ${r.i==v?"selected":""}>${IV[v]}</option>`).join("")}</select></td><td><select data-rs="${r.id}" aria-label="Status">${["Aberto","Mitigado","Ocorreu","Encerrado"].map(v=>`<option ${r.s===v?"selected":""}>${v}</option>`).join("")}</select></td></tr>`).join("");
+ let m='<div></div>'+[1,2,3].map(i=>`<div class="mut">Impacto ${IV[i].toLowerCase()}</div>`).join("");
+ for(let p=3;p>=1;p--){m+=`<div class="mut" style="text-align:right">Prob. ${NV[p].toLowerCase()}</div>`;for(let i=1;i<=3;i++){const k=S.riscos.filter(r=>r.s==="Aberto"&&r.p==p&&r.i==i).length;m+=`<div style="background:color-mix(in srgb,var(--acc) ${p*i*10}%,var(--pan));border:1px solid var(--line)"><b>${k||""}</b></div>`}}$("mx").innerHTML=m;
+ $("gate").innerHTML=GATE.map(([k,v])=>`<li><input type="checkbox" id="g-${k}" data-g="${k}" ${S.gate[k]?"checked":""}><label for="g-${k}" style="color:var(--ink);font-size:15px;margin:0">${v}</label></li>`).join("");
+ const ok=GATE.filter(([k])=>S.gate[k]).length;$("verdict").innerHTML=S.gate.c&&S.gate.h&&S.gate.s&&(S.gate.r||S.gate.f)?'<span class="verdict" style="background:var(--prj);color:#fff">Pode agendar</span>':`<span class="verdict" style="background:var(--soft);border:1px solid var(--line)">Ainda não (${ok}/5). Contrato, 23h e simulados são obrigatórios.</span>`;
+ $("decs").innerHTML=[...S.decs].sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="dec"><span class="mut">${pd(x.d).toLocaleDateString("pt-BR")}</span><span>${esc(x.t)}<small>${esc(x.w)}</small></span><button class="sm" data-dd="${x.id}" aria-label="Apagar decisão">✕</button></div>`).join("")||'<p class="mut">Nenhuma ainda.</p>';
+ $("d0").value=S.d0;$("meta").value=S.meta;if(document.activeElement!==$("bk"))$("bk").value=JSON.stringify(S)}
+["sn","sd","so"].forEach(id=>$(id).onchange=()=>change(()=>{S.sprint={n:+$("sn").value||1,d:+$("sd").value||0,o:$("so").value.trim()}}));
+$("rtf").onsubmit=e=>{e.preventDefault();change(()=>{S.retros.push({n:S.sprint.n,d:today(),b:$("rb").value.trim(),m:$("rm").value.trim(),a:$("ra").value.trim()});const n=dayNow();S.sprint={n:S.sprint.n+1,d:n<0?S.sprint.d+14:n,o:""}});$("rb").value=$("rm").value=$("ra").value="";toast("Sprint fechada. Nova sprint aberta")};
+$("csv").onclick=async()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"',H=["Fase","Frente","Item","Instituição","Início","Fim","Horas","Custo (R$)","Certificado","Opcional","Status","Link"];
+ const R=[...S.itens].sort((a,b)=>a.ini-b.ini).map(x=>[FASES.find(f=>f.id===x.f)?.nome,x.ty,x.t,x.p,dtY(x.ini),dtY(x.ini+x.dias-1),x.h,+x.c||0,x.cert?"Sim":"Não",x.opc?"Sim":"Não",x.s,x.l]);
+ const txt="\ufeff"+[H,...R].map(r=>r.map(q).join(";")).join("\r\n"),fn="plano-capacitacao-2027.csv";let dl=null;try{dl=await window.claude?.use?.("downloads")}catch(e){}
+ if(dl){try{await dl.save({filename:fn,data:txt});toast("Planilha baixada")}catch(e){toast("Download cancelado")}return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv;charset=utf-8"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("Planilha baixada")};
+$("dcf").onsubmit=e=>{e.preventDefault();const t=$("dct").value.trim();if(t){change(()=>S.decs.push({id:"d"+Date.now(),d:today(),t,w:$("dcw").value.trim()}));$("dct").value=$("dcw").value=""}};
+$("rkf").onsubmit=e=>{e.preventDefault();const t=$("rn").value.trim();if(t){change(()=>S.riscos.push({id:"r"+Date.now(),t,p:2,i:2,r:$("rr").value.trim(),s:"Aberto"}));$("rn").value=$("rr").value=""}};
+$("d0").onchange=()=>{if($("d0").value)change(()=>S.d0=$("d0").value)};
+$("meta").onchange=()=>change(()=>S.meta=Math.max(1,+$("meta").value||8));
+$("bkc").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast("Copiado")}catch(e){$("bk").select();toast("Selecione e copie")}};
+$("bki").onclick=()=>{try{const o=JSON.parse($("bk").value);if(!o||!Array.isArray(o.itens))throw 0;change(()=>{S=norm(Object.assign(o,{v:3}))});toast("Importado")}catch(e){toast("JSON inválido")}};
+let rArm=0;$("bkr").onclick=()=>{if(Date.now()-rArm>4000){rArm=Date.now();toast("Clique de novo para confirmar (dá para desfazer)");return}change(()=>{S=fresh()});toast("Plano original restaurado")};
+
+/* ficha */
+function edDates(){const i=Math.max(0,Math.round(+$("f-i").value||0)),d=Math.max(1,Math.round(+$("f-d").value||1));$("f-dt").textContent=`${dtY(i)} a ${dtY(i+d-1)}`}
+$("f-i").oninput=edDates;$("f-d").oninput=edDates;
+function openItem(id,edit){editId=id;const x=id?S.itens.find(y=>y.id===id):{f:curPhase(),ty:"Dados",k:"curso",t:"",ini:Math.max(0,dayNow()),dias:14,h:4,c:0,cert:0,opc:0,p:"",l:"",em:"",n:"",s:"A fazer"};if(!x)return;
+ $("mhd").style.setProperty("--c",cv(x));$("mprov").textContent=[x.p,FASES.find(f=>f.id===x.f)?.nome].filter(Boolean).join(" · ");$("mdt").textContent=x.t||"Novo item";
+ $("mfacts").innerHTML=id?`<span><b>${range(x.ini,x.dias)}</b> · ${x.dias} dias</span><span><b>${x.h} h</b>${hrsLog(x.id)?" · "+fmtH(hrsLog(x.id))+" h feitas":""}</span>${x.cert?"<span><b>Certificado</b></span>":""}${+x.c?`<span><b>R$ ${(+x.c).toLocaleString("pt-BR")}</b></span>`:""}${x.opc?"<span>Opcional</span>":""}`:"";
+ if(id){$("mstt").innerHTML=ST.map(s=>`<button class="${x.s===s?"on":""}" data-set="${s}">${s}</button>`).join("");const L=String(x.em||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  $("mbody").innerHTML=(L.length?`<h3>Ementa</h3><ul>${L.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:"")+(x.n?`<p class="mut">${esc(x.n)}</p>`:"")+(linkOk(x.l)?`<p><a class="btn pri" href="${esc(x.l)}" target="_blank" rel="noopener">Acessar ${esc((x.p||"curso").split(" (")[0])} ↗</a></p>`:"")}
+ $("f-f").innerHTML=FASES.map(f=>`<option value="${f.id}">${esc(f.nome)}</option>`).join("");
+ $("f-t").value=x.t;$("f-ty").value=x.ty;$("f-k").value=x.k||"curso";$("f-f").value=x.f;$("f-i").value=x.ini;$("f-d").value=x.dias;$("f-h").value=x.h;$("f-c").value=x.c||0;$("f-ce").value=x.cert?"1":"0";$("f-o").value=x.opc?"1":"0";$("f-p").value=x.p||"";$("f-l").value=x.l||"";$("f-e").value=x.em||"";$("f-n").value=x.n||"";edDates();
+ mode(edit||!id);$("mdelq").hidden=true;$("md").classList.add("on")}
+function mode(ed){$("mview").hidden=ed;$("mf").hidden=!ed;$("msave").hidden=!ed;$("medit").hidden=ed;$("mdel").hidden=!ed||!editId;if(ed)setTimeout(()=>$("f-t").focus(),30)}
+function closeIt(){$("md").classList.remove("on");editId=null}
+$("medit").onclick=()=>mode(true);$("mclose").onclick=closeIt;$("addItem").onclick=()=>openItem(null,true);
+$("md").onclick=e=>{if(e.target===$("md"))closeIt()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("md").classList.contains("on"))closeIt()});
+$("mstt").onclick=e=>{const b=e.target.closest("[data-set]");if(b&&editId){setS(editId,b.dataset.set);openItem(editId)}};
+$("mlog").onsubmit=e=>{e.preventDefault();const m=Math.round(+$("mlm").value);if(m&&editId){$("ld").value=today();addLog(editId,m,"");openItem(editId)}};
+$("msave").onclick=()=>{const t=$("f-t").value.trim();if(!t){$("f-t").focus();return}const l=$("f-l").value.trim();
+ const v={t,ty:$("f-ty").value,k:$("f-k").value,f:$("f-f").value,ini:Math.max(0,Math.round(+$("f-i").value||0)),dias:Math.max(1,Math.round(+$("f-d").value||1)),h:Math.max(0,+$("f-h").value||0),c:Math.max(0,+$("f-c").value||0),cert:+$("f-ce").value,opc:+$("f-o").value,p:$("f-p").value.trim(),l:linkOk(l)?l:"",em:$("f-e").value.trim(),n:$("f-n").value.trim()};
+ let id=editId;change(()=>{if(id)Object.assign(S.itens.find(y=>y.id===id),v);else{id="i"+Date.now();S.itens.push(Object.assign({id,s:"A fazer"},v))}});openItem(id);toast("Salvo")};
+$("mdel").onclick=()=>$("mdelq").hidden=false;
+$("mdelyes").onclick=()=>{const id=editId;change(()=>{S.itens=S.itens.filter(y=>y.id!==id)});closeIt();toast("Excluído (dá para desfazer)")};
+
+document.body.addEventListener("click",e=>{const t=e.target.closest("[data-op],[data-cy],[data-mv],[data-dl],[data-dd],[data-fl],.st");if(!t)return;
+ if(t.dataset.cy){const x=S.itens.find(y=>y.id===t.dataset.cy);setS(x.id,{"A fazer":"Fazendo","Fazendo":"Feito","Em espera":"Fazendo","Feito":"A fazer"}[x.s]||"A fazer")}
+ else if(t.dataset.op)openItem(t.dataset.op);
+ else if(t.dataset.mv){const x=S.itens.find(y=>y.id===t.dataset.mv),i=ST.indexOf(x.s)+ +t.dataset.d;if(ST[i])setS(x.id,ST[i])}
+ else if(t.dataset.dd)change(()=>S.decs=S.decs.filter(x=>x.id!==t.dataset.dd));
+ else if(t.dataset.dl)change(()=>S.log=S.log.filter(l=>l.id!==t.dataset.dl));
+ else if(t.dataset.fl){fil=t.dataset.fl;plano()}
+ else if(t.classList.contains("st")){fil=t.dataset.f;view="g";location.hash="plano";plano()}});
+document.body.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("span[data-op],.st")){e.preventDefault();e.target.click()}});
+document.body.addEventListener("change",e=>{const d=e.target.dataset;if(!d)return;
+ if(d.rp||d.ri||d.rs){const r=S.riscos.find(y=>y.id===(d.rp||d.ri||d.rs));change(()=>{if(d.rp)r.p=+e.target.value;if(d.ri)r.i=+e.target.value;if(d.rs)r.s=e.target.value})}
+ else if(d.g)change(()=>S.gate[d.g]=e.target.checked)});
+
+const VIEWS=["painel","plano","diario","gestao"];
+function show(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"painel";VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
+window.addEventListener("hashchange",show);
+function badges(){const lt=core().filter(late).length,hr=S.riscos.filter(r=>r.s==="Aberto"&&r.p*r.i>=6).length;
+ [["plano",lt,"atrasado(s)"],["gestao",hr,"risco(s) alto(s)"]].forEach(([v,n,l])=>{const a=document.querySelector(`#nav a[href="#${v}"]`);a.querySelector("em")?.remove();if(n)a.insertAdjacentHTML("beforeend",`<em title="${n} ${l}">${n}</em>`)})}
+function render(){badges();painel();plano();diario();gestao();$("undo").disabled=!hist.length}
+
+try{const l=localStorage.getItem("pcp3");if(l){const o=JSON.parse(l);if(o&&Array.isArray(o.itens)&&o.v===3)S=norm(o)}}catch(e){}
+show();render();$("sv").textContent="Conectando…";
+(async()=>{let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ if(!db){$("sv").textContent="Salvo neste navegador";return}
+ ref=db.doc("plano/estado");let first=true;const tm=setTimeout(()=>$("sv").textContent="Nuvem fora do ar; salvando localmente",10000);
+ ref.onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(tm);if(snap.metadata.hasPendingWrites)return;
+  if(snap.exists){try{const o=JSON.parse(snap.data().json);if(o&&Array.isArray(o.itens)&&o.v===3){const nx=norm(o);if(first||(!saveT&&!saving&&JSON.stringify(nx)!==JSON.stringify(S))){S=nx;render()}}}catch(e){}$("sv").textContent="Salvo na nuvem"}
+  else if(!snap.metadata.fromCache)$("sv").textContent="Salva na nuvem ao editar";
+  if(!snap.metadata.fromCache)first=false},()=>{clearTimeout(tm);ref=null;$("sv").textContent="Salvo neste navegador"})})();
+}
+</script>
+</body>
+</html>
