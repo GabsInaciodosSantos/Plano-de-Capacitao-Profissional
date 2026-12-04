@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plano de Capacitação Profissional</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday work tool: a personal project office, calm, dense, no repetition
    IDEA a planning office wall: year route, ruled schedule, certificate wall, logbook
    PICTURE the 2027 route of phases filling with progress over a month ruler, then the certificate wall
    COLOUR stone ground, black ink, brick accent, white panels; one colour per front
    TYPE Schibsted Grotesk 800 titles + Schibsted Grotesk text
-   LAYOUT 4 tabs: Painel, Plano (cronograma/quadro), Diário, Gestão; one item sheet opens from anywhere */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mut:light-dark(#5d5750,#a8a097);--pan:light-dark(#fff,#211e1b);--soft:light-dark(#f4f2ee,#1c1a17);--line:light-dark(#d6d0c8,#3a3530);--acc:light-dark(#c8371e,#ef6a4f);--pm:light-dark(#c8371e,#ef6a4f);--dad:light-dark(#1d5fa8,#6ea6e8);--ia:light-dark(#6a3fa0,#b392e0);--prj:light-dark(#2f7d4f,#6cc38f);--gate:light-dark(#8a6400,#e0b44a)}
+   LAYOUT 4 tabs: Painel, Plano (cronograma/quadro), Diário, Gestão; one item sheet opens from anywhere
+   v10 finish: petrol-blue hero band with dotted grid, Plus Jakarta Sans, pill nav and controls, white cards, filled bars */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#0b1216);--ink:light-dark(#0f1b24,#e8eef2);--mut:light-dark(#5b6873,#97a6b1);--pan:light-dark(#fff,#121c22);--soft:light-dark(#f6f8fa,#0f181d);--line:light-dark(#e1e6ec,#24323b);--acc:light-dark(#e5532d,#ff7a55);--pm:light-dark(#e5532d,#ff7a55);--dad:light-dark(#1f6fe0,#5ea0ff);--ia:light-dark(#7c4ddb,#a98bff);--prj:light-dark(#0f9a6e,#3fd19c);--gate:light-dark(#c98a00,#ffc54d);--h1:#0a2a46;--h2:#0d5c74;--gold:#ffcc4d;--num:light-dark(#0d5c74,#7fd3e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1200px;margin:0 auto;padding:22px max(4vw,16px) 56px}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px}
 h1{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
@@ -178,24 +179,87 @@ details summary{cursor:pointer;font-weight:500;padding:4px 0}
 @media(max-width:900px){.kb{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.about{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fg:nth-child(4){border-left:0}.fg:nth-child(n+4){border-top:1px solid var(--line)}.gr{grid-template-columns:30px minmax(0,1fr) 7em 4em}.gr .bw{grid-column:2/-1;grid-row:2}}
 @media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{border-left:0!important;border-top:1px solid var(--line)}.fg:nth-child(-n+2){border-top:0}.fg:nth-child(even){border-left:1px solid var(--line)!important}.route{grid-template-columns:minmax(0,1fr)}.st{padding:4px 0 14px 44px;min-height:60px}.st .trk,.st .fill{top:0;left:12px;width:6px!important;height:100%;right:auto}.st .fill{height:var(--p)}.st .dot{top:2px;left:1px}.ruler .m:nth-of-type(even){visibility:hidden}.gr{grid-template-columns:30px minmax(0,1fr) 4em}.gr .dt{grid-column:2;grid-row:3}.kb{grid-template-columns:minmax(0,1fr)}.cyc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px}nav a{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){.st .fill{transition:none}}
+
+/* v10 acabamento */
+.hero{background:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.6px) 0 0/22px 22px,linear-gradient(135deg,var(--h1),var(--h2));color:#fff}
+.hin{max-width:1200px;margin:0 auto;padding:18px max(4vw,16px) 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px;flex:none}
+.hero .save{color:rgba(255,255,255,.8)}
+.hero .save button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .save button:hover{border-color:#fff}
+.hero nav{border:0;margin:16px 0 0;gap:6px}
+.hero nav a{color:#fff;border-radius:999px;padding:8px 18px;font-weight:600;border:1px solid rgba(255,255,255,.35)}
+.hero nav a:hover{background:rgba(255,255,255,.12)}
+.hero nav a.on{background:#fff;color:var(--h1);border-color:#fff}
+.hero nav a em{background:var(--gold);color:var(--h1)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 40px;align-items:end;margin-top:26px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;line-height:1.04}
+.hero .sub{color:rgba(255,255,255,.82);margin-top:10px}
+.hero .sub b{color:#fff}
+.obj{margin:14px 0 0;max-width:60ch;color:rgba(255,255,255,.9)}
+.hero .tracks span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+body:not([data-v=painel]) .onlyp{display:none}
+body:not([data-v=painel]) .hgrid{margin-top:18px}
+.wrap{padding-top:24px}
+.pan{border-radius:16px;box-shadow:0 1px 2px rgba(15,27,36,.05);padding:20px}
+h2{font-size:21px;font-weight:800}
+button,.btn{border-radius:999px;font-weight:600}
+.pri{background:var(--h1);border-color:var(--h1);color:#fff}
+input,select,textarea{border-radius:10px}
+.figs{border-radius:16px;box-shadow:0 1px 2px rgba(15,27,36,.05);margin-top:-2px}
+.fg{padding:18px 20px}
+.fg strong{color:var(--num);font-weight:800;font-size:clamp(24px,2.8vw,34px)}
+.st .trk{border-radius:99px}
+.st .fill{background:var(--prj);border-radius:99px}
+.st .dot{border-color:var(--num)}
+.st.done .dot{background:var(--prj);border-color:var(--prj)}
+.st.cur .dot{border-color:var(--acc)}
+.ruler .seg{border-radius:99px}
+.seg2,.stt{border-radius:999px;border-color:var(--line);background:var(--pan)}
+.seg2 button.on,.stt button.on{background:var(--h1);color:#fff}
+.ph{border-bottom:1px solid var(--line);padding-top:26px}
+.ph b{font-size:20px}
+.bar i{border:0;border-radius:99px;background:color-mix(in srgb,var(--c) 28%,transparent)}
+.bar i.Feito{background:var(--c)}
+.bar i.Fazendo{background:repeating-linear-gradient(45deg,var(--c) 0 5px,color-mix(in srgb,var(--c) 45%,transparent) 5px 10px)}
+.bar i.opc{background:transparent;border:2px dashed var(--c)}
+.col{border-radius:16px;background:var(--soft)}
+.card{border-radius:12px;border-left-width:4px}
+th{border-bottom:1px solid var(--line);font-weight:600}
+.cyc div{border-top-width:4px;border-color:var(--line)}
+.cyc div:first-child{border-color:var(--h2)}
+.box{border-radius:18px}
+.box .hd{border-radius:18px 18px 0 0}
+.toast{border-radius:999px;background:var(--h1);color:#fff}
+.att a{border-radius:999px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+body:not([data-v=painel]) .hero h1{font-size:clamp(24px,3vw,32px)}
+body:not([data-v=painel]) .hgrid{margin-top:14px}
+@media(max-width:600px){.hero nav{flex-wrap:nowrap;overflow-x:auto;gap:4px}.hero nav a{padding:7px 13px;white-space:nowrap;font-size:15px}}
+@media print{.hero{background:none;color:#000}.hero .sub,.obj{color:#333}.hero .tracks span{color:#000;border-color:#999}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div>
-    <h1>Plano de Capacitação Profissional</h1>
-    <p class="sub"><b>Gabriel Inácio dos Santos</b> · 2027 · Dados, IA e Gestão de Projetos</p>
+<div class="hero"><div class="hin">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="19" width="6" height="10" rx="2" fill="#fff" opacity=".55"/><rect x="13" y="13" width="6" height="16" rx="2" fill="#fff" opacity=".8"/><rect x="23" y="7" width="6" height="22" rx="2" fill="#fff"/><path d="M26 0.8l1.3 2.9 3.1.3-2.4 2.1.7 3.1-2.7-1.6-2.7 1.6.7-3.1-2.4-2.1 3.1-.3z" fill="#ffcc4d"/></svg><span>Capacitação 2027</span></div>
+    <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
   </div>
-  <div class="save"><span id="sv">Carregando…</span><button class="sm" id="undo" disabled>Desfazer</button></div>
-</header>
-<nav id="nav"><a href="#painel">Painel</a><a href="#plano">Plano</a><a href="#diario">Diário</a><a href="#gestao">Gestão</a></nav>
+  <nav id="nav"><a href="#painel">Painel</a><a href="#plano">Plano</a><a href="#diario">Diário</a><a href="#gestao">Gestão</a></nav>
+  <div class="hgrid">
+    <div>
+      <h1>Plano de Capacitação Profissional</h1>
+      <p class="sub"><b>Gabriel Inácio dos Santos</b> · 2027 · Dados, IA e Gestão de Projetos</p>
+      <p class="obj onlyp"><b>Objetivo:</b> terminar 2027 com gestão de projetos certificada (CAPM) e base sólida em computação, BI, ciência de dados e IA, só com certificações reconhecidas pelo mercado. Ritmo de ~8h por semana, com mais tempo nos fins de semana, sem comprometer o emprego nem o MBA.</p>
+    </div>
+    <div class="tracks onlyp" id="tracks"></div>
+  </div>
+</div></div>
+<div class="wrap">
 
 <section class="view" id="v-painel">
-  <div class="about">
-    <p><b>Objetivo:</b> terminar 2027 com gestão de projetos certificada (CAPM) e base sólida em computação, BI, ciência de dados e IA, só com certificações reconhecidas pelo mercado. Ritmo de ~8h por semana, com mais tempo nos fins de semana, sem comprometer o emprego nem o MBA.</p>
-    <div class="tracks" id="tracks"></div>
-  </div>
   <div class="figs" id="figs"></div>
   <div class="route" id="route"></div>
   <div class="ruler" id="ruler" aria-label="Régua de 2027"></div>
@@ -447,7 +511,7 @@ function painel(){const c=core(),n=dayNow(),cert=c.filter(x=>x.cert),cf=cert.fil
  const dd=n<0?[(-n)+" dias","para começar"]:n>364?["Fim","o ano do plano terminou"]:["Dia "+(n+1),lt?lt+" item(ns) atrasado(s)":"de 365, em dia"];
  $("figs").innerHTML=[[Math.round(prog(c)*100)+"%","concluído"],[cf+"/"+cert.length,"certificados"],[fmtH(hl)+" h","estudadas de "+fmtH(sumH(c))],dd,["R$ "+cost.toLocaleString("pt-BR"),"em provas"]].map(f=>`<div class="fg"><strong>${f[0]}</strong><small>${f[1]}</small></div>`).join("");
  const cp=curPhase();$("route").innerHTML=FASES.map(f=>{const it=S.itens.filter(x=>x.f===f.id),p=prog(it);return `<div class="st ${p>=1?"done":""} ${f.id===cp?"cur":""}" data-f="${f.id}" style="--p:${Math.round(p*100)}%" role="button" tabindex="0"><div class="trk"></div><div class="fill" style="width:${Math.round(p*100)}%"></div><div class="dot"></div><b>${esc(f.nome)}</b><span>${range(f.ini,f.dias)} · ${Math.round(p*100)}%</span></div>`}).join("");
- const T=365;let r=FASES.map((f,i)=>`<div class="seg" style="left:${f.ini/T*100}%;width:${f.dias/T*100}%;background:${i%2?"var(--ink)":"var(--acc)"}"></div>`).join("");
+ const T=365;let r=FASES.map((f,i)=>`<div class="seg" style="left:${f.ini/T*100}%;width:${f.dias/T*100}%;background:${i%2?"color-mix(in srgb,var(--num) 45%,transparent)":"var(--num)"}"></div>`).join("");
  for(let m=0;m<12;m++){const d=new Date(D0().getFullYear(),D0().getMonth()+m+(D0().getDate()>1?1:0),1),off=Math.round((d-D0())/864e5);if(off>=0&&off<T)r+=`<div class="m" style="left:${off/T*100}%">${MES[d.getMonth()]}</div>`}
  if(n>=0&&n<T)r+=`<div class="now" style="left:${n/T*100}%"><b>hoje</b></div>`;$("ruler").innerHTML=r;
  const win=x=>n>=x.ini&&n<x.ini+x.dias,a=c.filter(x=>x.s!=="Feito").sort((p,q)=>(q.s==="Fazendo")-(p.s==="Fazendo")||late(q)-late(p)||win(q)-win(p)||p.ini-q.ini).slice(0,6);
@@ -555,7 +619,7 @@ document.body.addEventListener("change",e=>{const d=e.target.dataset;if(!d)retur
  else if(d.g)change(()=>S.gate[d.g]=e.target.checked)});
 
 const VIEWS=["painel","plano","diario","gestao"];
-function show(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"painel";VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
+function show(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"painel";document.body.dataset.v=v;VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
 window.addEventListener("hashchange",show);
 function badges(){const lt=core().filter(late).length,hr=S.riscos.filter(r=>r.s==="Aberto"&&r.p*r.i>=6).length;
  [["plano",lt,"atrasado(s)"],["gestao",hr,"risco(s) alto(s)"]].forEach(([v,n,l])=>{const a=document.querySelector(`#nav a[href="#${v}"]`);a.querySelector("em")?.remove();if(n)a.insertAdjacentHTML("beforeend",`<em title="${n} ${l}">${n}</em>`)})}
