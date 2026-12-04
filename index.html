@@ -382,8 +382,9 @@ const BASE=[
  I("F4","IA","modulo","Hugging Face Agents Course: unidades 2 a 4",301,50,20,{g:"hf",p:"Hugging Face",cert:1,l:"https://huggingface.co/learn/agents-course",em:"Frameworks: smolagents, LlamaIndex e LangGraph\nCasos de uso, incluindo RAG com agentes\nProjeto final avaliado em benchmark\nCertificado de conclusão"}),
  I("F4","IA","curso","Databricks AI Agent Fundamentals (badge oficial)",320,14,2,{p:"Databricks",cert:1,l:"https://www.databricks.com/certification",em:"Curso curto e gratuito sobre agentes de IA\nBadge oficial verificável"}),
  I("F4","Projeto","projeto","Protótipo: assistente de documentos públicos (Crivo)",310,45,12,{p:"Crivo",em:"Escopo de 1 página e backlog\nBusca em fontes públicas (RAG)\nResumo com citação da fonte\nDemo + README + retrospectiva"}),
- I("F4","PM","gestao","Retro anual e próximos passos",358,7,2,{em:"Certificados e projetos do ano\nAvaliar PMP (exige anos liderando projetos), PSM I (Scrum) e certificação Databricks completa\nAtualizar LinkedIn e currículo"})
-].map((x,i)=>(x.id="i"+(i+1),x));
+ I("F4","PM","gestao","Retro anual e próximos passos",358,7,2,{em:"Certificados e projetos do ano\nAvaliar PMP (exige anos liderando projetos), PSM I (Scrum) e certificação Databricks completa\nAtualizar LinkedIn e currículo"}),
+ I("F3","Dados","curso","DP-900: Azure Data Fundamentals (opcional)",200,30,15,{id:"dp900",p:"Microsoft",cert:1,opc:1,l:"https://learn.microsoft.com/credentials/certifications/azure-data-fundamentals/",em:"Conceitos básicos de dados\nDados relacionais no Azure\nDados não relacionais no Azure\nAnálise de dados no Azure",n:"Nível de entrada da Microsoft, complementa a PL-300. Prova paga, preço ao agendar. Fazer só se sobrar fôlego."})
+].map((x,i)=>(x.id=x.id||"i"+(i+1),x));
 const DECS=[
 {d:"2026-12-04",t:"Só cursos reconhecidos pelo mercado",w:"Reconhecimento vale mais que ser grátis; Kaggle virou treino opcional."},
 {d:"2026-12-04",t:"Tudo dentro de 2027",w:"CS50x e Andrew Ng entraram no ano; nada fica para 2028."},
@@ -391,6 +392,7 @@ const DECS=[
 {d:"2026-12-04",t:"PL-300 com prova",w:"É a prova que dá o reconhecimento; só a trilha não basta."},
 {d:"2026-12-04",t:"Não filiar ao PMI só pela prova",w:"Pagar como não membro; pedir à FGV para custear."},
 {d:"2026-12-04",t:"Provas só com contrato renovado",w:"Ver o portão Pagar as provas?"},
+{id:"d-dp900",d:"2026-12-04",t:"DP-900 entra como opcional",w:"Combina com a PL-300 sem apertar 2027."},
 {d:"2026-12-04",t:"PMP e CPMAI ficam para avaliar na retrospectiva de dezembro",w:"PMP exige experiência comprovada em projetos."}];
 const RISCOS=[
  {t:"Contrato não renovado em dezembro",p:2,i:3,r:"Trilha pausa no que é pago; foco em currículo e busca. Cursos grátis seguem.",s:"Aberto"},
@@ -404,7 +406,7 @@ const ST=["A fazer","Fazendo","Em espera","Feito"];
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const pd=s=>{const[a,b,c]=String(s).split("-").map(Number);return new Date(a,b-1,c)};
 const fresh=()=>({v:3,d0:"2027-01-01",meta:8,itens:JSON.parse(JSON.stringify(BASE)),log:[],riscos:RISCOS.map((r,i)=>Object.assign({id:"r"+(i+1)},r)),retros:[],sprint:{n:1,d:0,o:"PMI Kickoff + Databricks Fundamentals"},gate:{},decs:DECS.map((x,i)=>Object.assign({id:"d"+(i+1)},x))});
-const norm=o=>{const S2=Object.assign(fresh(),o);S2.itens.forEach(x=>{if(["Bloqueado","Aguardando","Aguardando terceiros"].includes(x.s))x.s="Em espera";if(!ST.includes(x.s))x.s="A fazer"});return S2};
+const norm=o=>{const S2=Object.assign(fresh(),o);if(!S2.itens.some(x=>x.id==="dp900")){const d=BASE.find(x=>x.id==="dp900");if(d)S2.itens.push(JSON.parse(JSON.stringify(d)))}if(!S2.decs)S2.decs=fresh().decs;if(!S2.decs.some(x=>x.id==="d-dp900"))S2.decs.push({id:"d-dp900",d:"2026-12-04",t:"DP-900 entra como opcional",w:"Combina com a PL-300 sem apertar 2027."});S2.itens.forEach(x=>{if(["Bloqueado","Aguardando","Aguardando terceiros"].includes(x.s))x.s="Em espera";if(!ST.includes(x.s))x.s="A fazer"});return S2};
 let S=fresh(),hist=[],ref=null,saveT=null,saving=false,again=false,editId=null,view="g",fil="all";
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -458,7 +460,7 @@ function painel(){const c=core(),n=dayNow(),cert=c.filter(x=>x.cert),cf=cert.fil
  let th=0,tc=0;const rows=[...G].map(([k,L],i)=>{const x=L[0],nm=cname(k,x),h=sumH(L),cs=L.reduce((a,y)=>a+(+y.c||0),0),a=Math.min(...L.map(y=>y.ini)),z=Math.max(...L.map(y=>y.ini+y.dias)),done=L.every(y=>y.s==="Feito"),ce=L.some(y=>y.cert)?(L.some(y=>y.k==="prova")?"Certificação":/badge/.test(L.map(y=>y.t).join())?"Badge oficial":"Certificado"):"—";th+=h;tc+=cs;
   return `<tr><td>${i+1}</td><td><span class="cn" data-op="${x.id}" role="button" tabindex="0" style="--c:${cv(x)}"><i></i>${esc(nm)}</span></td><td>${esc(x.p||"")}</td><td class="num">${fmtH(h)} h</td><td class="hp">${range(a,z-a)}</td><td>${cs?"R$ "+cs.toLocaleString("pt-BR"):"Grátis"}</td><td>${done?'<span class="ok">✓ '+ce+"</span>":ce}</td></tr>`});
  $("ctb").innerHTML=rows.join("")+`<tr><td></td><td><b>Total: ${rows.length} cursos</b></td><td></td><td class="num"><b>${fmtH(th)} h</b></td><td class="hp"></td><td><b>R$ ${tc.toLocaleString("pt-BR")}</b></td><td></td></tr>`;
- $("ctn").textContent=`Custo = provas (estimado). Fora da tabela: ${fmtH(sumH(c.filter(x=>x.ty==="Projeto")))} h de projetos práticos. Cor = frente: vermelho PM, azul dados, roxo IA.`;}
+ $("ctn").textContent=`Custo = provas (estimado). Fora da tabela: ${fmtH(sumH(c.filter(x=>x.ty==="Projeto")))} h de projetos práticos. Cor = frente: vermelho PM, azul dados, roxo IA. Opcionais, fora do total: ${S.itens.filter(x=>x.opc).map(x=>x.t.replace(/ \((opcional|treino)\)/,"")).join(", ")}.`;}
 
 function chips(){$("chips").innerHTML=[["all","Ano todo"],...FASES.map(f=>[f.id,f.nome])].map(([k,v])=>`<button class="${fil===k?"on":""}" data-fl="${k}">${esc(v)}</button>`).join("")}
 function plano(){chips();$("vg").classList.toggle("on",view==="g");$("vk").classList.toggle("on",view==="k");$("gantt").hidden=view!=="g";$("kanban").hidden=view!=="k";
